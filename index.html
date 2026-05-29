@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Priya Dharshini - Professional Web Developer Portfolio">
+    <title>Priya Dharshini | Web Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --text-color: #334155;
+            --accent-color: #06b6d4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+            background: linear-gradient(135deg, var(--dark-color) 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-text h1 {
+            color: white;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text .subtitle {
+            color: var(--accent-color);
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            color: #cbd5e1;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 360px;
+            height: 360px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3);
+            animation: zoomIn 1s ease;
+        }
+
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-color);
+            font-size: 18px;
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--text-color);
+            font-size: 15px;
+        }
+
+        .contact-section {
+            background: var(--dark-color);
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .contact-section .section-header h2 {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        footer {
+            background: #020617;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .profile-photo {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Priya<span>.Dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Priya Dharshini</h1>
+                <div class="subtitle">Entry Level Web Developer</div>
+                <p>I am a beginner in web development with basic knowledge of HTML, CSS, JavaScript, and GitHub. I also have basic accounting knowledge. I am eager to learn, improve my skills, and build professional web projects.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="priya.dev.jpeg" alt="Priya Dharshini" class="profile-photo">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <div class="line"></div>
+            <p>Get to know more about my background and journey</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>About Me</h3>
+                <p>I am a detail-oriented learner with foundational knowledge in HTML, CSS, JavaScript, and GitHub, along with basic accounting skills.</p>
+                <p>I enjoy developing clean and simple web pages while strengthening my technical and problem-solving abilities.</p>
+                <p>I am committed to learning and growing into a skilled professional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <div class="section-header">
+            <h2>My Skills</h2>
+            <div class="line"></div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Basic structure and layout of web pages.</p>
+            </div>
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Styling and designing web pages professionally.</p>
+            </div>
+            <div class="skill-card">
+                <h3>JavaScript</h3>
+                <p>Basic interactivity and page behavior.</p>
+            </div>
+            <div class="skill-card">
+                <h3>GitHub</h3>
+                <p>Version control and project upload management.</p>
+            </div>
+            
+             <div class="skill-card">
+                <h3>PostgreSQL</h3>
+                <p>Understanding of PostgreSQL database, table creation, and basic SQL queries for storing and managing data.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="section-header">
+            <h2>My Projects</h2>
+            <div class="line"></div>
+            <p>Some of the projects I have created while learning web development</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>EMC Webpage</h3>
+                <p>A responsive webpage designed for event management company content, built using HTML and CSS.
+
+</p>
+            </div>
+            <div class="skill-card">
+                <h3>To-Do List App</h3>
+                <p>A simple task organizer that allows users to add, remove, and manage daily tasks efficiently.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Event Management Project</h3>
+                <p>A frontend project created to practice event page layout, section design, and responsive styling.</p>
+            </div>
+            <div class="skill-card">
+                <h3>Velvet UI Project</h3>
+                <p>A modern frontend UI project created to practice clean structure, styling, and responsive design.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <h2>Contact Me</h2>
+            <div class="line"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p>priyadharshiniragusundar@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <h3>Phone</h3>
+                <p>+91 9080541125</p>
+            </div>
+            <div class="contact-card">
+                <h3>Location</h3>
+                <p>Thoothukudi, Tamil Nadu, India</p>
+            </div>
+            <div class="contact-card">
+                <h3>GitHub</h3>
+                <p>https://github.com/priyadharshinir-dev</p>
+            </div>
+            <div class="contact-card">
+                <h3>LinkedIn</h3>
+                <p>https://www.linkedin.com/in/priya-dharshini2005/</p>
+            </div>
+            <div class="contact-card">
+                <h3>Availability</h3>
+                <p>Open to internships, learning opportunities, and entry-level roles.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Priya Dharshini. All rights reserved.</p>
+    </footer>
+</body>
+</html>
